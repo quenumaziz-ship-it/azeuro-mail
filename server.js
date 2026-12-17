@@ -1,16 +1,13 @@
 const express = require("express");
+const path = require("path");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
-app.get("/", (req, res) => {
-  res.send(`
-    <h1>Bienvenue sur AZEURO MAIL</h1>
-    <p>Votre messagerie professionnelle arrive bientôt.</p>
-  `);
-});
+// Afficher la page d'accueil
+app.use(express.static(__dirname));
 
 app.get("/api/status", (req, res) => {
   res.json({
